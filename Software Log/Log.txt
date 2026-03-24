@@ -1,0 +1,15 @@
+IT Tasks Monitoring Dashboard - Software Log
+=============================================
+
+Version 1.0.0.1 - Initial Release
+Date: 2026-03-24
+- Dashboard with summary cards, charts (by Status, Priority, Category), recent tasks grid, employee task summary
+- Task Entry form with full CRUD operations
+- Task List with advanced filtering, sorting, grouping, and Excel export
+- Task View with comments, history, and progress tracking
+- My Tasks page with personal task summary
+- Category Master for managing task categories
+- Department Master for managing departments
+- Employee Master for managing employees
+- Reports page with multiple report types and chart visualization
+- SQL Server database schema with tables, views, stored procedures, and triggers

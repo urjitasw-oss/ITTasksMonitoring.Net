@@ -1,0 +1,6 @@
+IT Tasks Monitoring Dashboard
+Version: 1.0.0.1
+Date: 2026-03-24
+Framework: .NET 3.5
+UI Controls: Telerik ASP.NET AJAX
+Database: SQL Server

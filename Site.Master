@@ -1,0 +1,71 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.Master.cs" Inherits="SiteMaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>IT Tasks Monitoring Dashboard</title>
+    <link href="Assets/Css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="Assets/Css/Site.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="true">
+        </asp:ScriptManager>
+
+        <telerik:RadWindowManager ID="RadWindowManager1" runat="server" />
+
+        <!-- Header -->
+        <div class="header-bar">
+            <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="width: 50%; text-align: left; padding-left: 15px;">
+                        <span class="app-title">IT Tasks Monitoring Dashboard</span>
+                    </td>
+                    <td style="width: 50%; text-align: right; padding-right: 15px;">
+                        <asp:Label ID="lblUserName" runat="server" CssClass="user-info" />
+                        &nbsp;|&nbsp;
+                        <asp:LinkButton ID="lnkLogout" runat="server" Text="Logout" OnClick="lnkLogout_Click" CssClass="logout-link" />
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="nav-bar">
+            <telerik:RadMenu ID="RadMenu1" runat="server" Skin="Office2007" Width="100%" OnItemClick="RadMenu1_ItemClick">
+                <Items>
+                    <telerik:RadMenuItem Text="Dashboard" NavigateUrl="~/Dashboard.aspx" ImageUrl="~/Assets/Images/dashboard.png" />
+                    <telerik:RadMenuItem Text="Tasks">
+                        <Items>
+                            <telerik:RadMenuItem Text="New Task" NavigateUrl="~/FrmTaskEntry.aspx" />
+                            <telerik:RadMenuItem Text="Task List" NavigateUrl="~/FrmTaskList.aspx" />
+                            <telerik:RadMenuItem Text="My Tasks" NavigateUrl="~/FrmMyTasks.aspx" />
+                        </Items>
+                    </telerik:RadMenuItem>
+                    <telerik:RadMenuItem Text="Masters">
+                        <Items>
+                            <telerik:RadMenuItem Text="Category Master" NavigateUrl="~/FrmCategoryMaster.aspx" />
+                            <telerik:RadMenuItem Text="Department Master" NavigateUrl="~/FrmDepartmentMaster.aspx" />
+                            <telerik:RadMenuItem Text="Employee Master" NavigateUrl="~/FrmEmployeeMaster.aspx" />
+                        </Items>
+                    </telerik:RadMenuItem>
+                    <telerik:RadMenuItem Text="Reports" NavigateUrl="~/FrmReports.aspx" />
+                </Items>
+            </telerik:RadMenu>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <asp:ContentPlaceHolder ID="CPMain" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-bar">
+            <span>&copy; <%= DateTime.Now.Year %> IT Tasks Monitoring Dashboard - Mini-Circuits</span>
+        </div>
+    </form>
+</body>
+</html>
